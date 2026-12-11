@@ -3,14 +3,17 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": ">=22.0.0"
+  },
   "scripts": {
     "start": "node --experimental-sqlite src/server.js",
     "dev": "node --experimental-sqlite --watch src/server.js"
   },
   "dependencies": {
+    "crickauction-js": "file:..",
     "dotenv": "^16.4.7",
     "express": "^4.21.2",
-    "ipl-auction": "file:../..",
     "ws": "^8.18.1"
   }
 }

@@ -22,11 +22,17 @@ const db = createDatabase();
 const roomManager = createRoomManager(db);
 
 // --- Helpers ---
+const EXTRA_ALLOWED_ORIGINS = (process.env.ALLOWED_ORIGINS || '')
+  .split(',')
+  .map((s) => s.trim().toLowerCase())
+  .filter(Boolean);
+
 function isAllowedOrigin(origin) {
   if (!origin) return false;
   try {
     const { hostname } = new URL(origin);
     const host = hostname.toLowerCase();
+    if (EXTRA_ALLOWED_ORIGINS.includes(host)) return true;
     return (
       host === 'crickauction.in' ||
       host.endsWith('.crickauction.in') ||
@@ -37,6 +43,7 @@ function isAllowedOrigin(origin) {
       host.endsWith('.firebaseapp.com') ||
       host.endsWith('.vercel.app') ||
       host.endsWith('.pages.dev') ||
+      host.endsWith('.onrender.com') ||
       host.startsWith('192.168.') ||
       host.startsWith('10.') ||
       host.startsWith('172.')
